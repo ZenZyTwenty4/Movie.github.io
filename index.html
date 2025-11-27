@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineScope — Movie Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Browse popular movies, search by title, filter by genre and rating. Save favorites locally.">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header-flex">
+      <a class="brand" href="#" aria-label="CineScope home">
+        <span class="logo">🎬</span>
+        <span class="brand-text">CineScope</span>
+      </a>
+      <nav class="nav">
+        <a class="link" href="#home" aria-label="Home">Home</a>
+        <a class="link" href="#about" aria-label="About">About</a>
+        <a class="link" href="#contact" aria-label="Contact">Contact</a>
+      </nav>
+      <section class="controls header-controls" aria-label="Search and filters">
+        <div class="search-group">
+          <input id="searchInput" class="search" type="search" placeholder="Search movies..." autocomplete="off" aria-label="Search movies by title" />
+          <button id="clearSearch" class="btn ghost" title="Clear search" aria-label="Clear search">✕</button>
+        </div>
+        <div class="filters">
+          <select id="genreFilter" class="select" aria-label="Filter by genre">
+            <option value="">All Genres</option>
+          </select>
+          <select id="ratingFilter" class="select" aria-label="Filter by minimum rating">
+            <option value="0">All Ratings</option>
+            <option value="9">9+</option>
+            <option value="8">8+</option>
+            <option value="7">7+</option>
+            <option value="6">6+</option>
+            <option value="5">5+</option>
+          </select>
+          <select id="sortSelect" class="select" aria-label="Sort results">
+            <option value="popularity.desc">Most Popular</option>
+            <option value="vote_average.desc">Top Rated</option>
+            <option value="release_date.desc">Newest</option>
+            <option value="title.asc">Title A–Z</option>
+          </select>
+          <button id="refreshBtn" class="btn" aria-label="Refresh results">Refresh</button>
+        </div>
+      </section>
+          </div>
+  </header>
+
+  <main id="home" class="main container">
+    <section class="hero-poster" aria-label="Featured poster">
+      <div class="hero-poster-box">
+        <img src="https://freedesignfile.com/upload/2020/01/Movie-Night-Poster-and-Flyer-PSD-Template.jpg" alt="Featured movie poster for Interstellar" class="poster hero" width="400" height="600" loading="eager" referrerpolicy="no-referrer" />
+        <div class="promo-banner" role="note" aria-label="Promotion">
+          <span class="promo-kicker">Limited Offer</span>
+          <span class="promo-title">CineScope Plus</span>
+          <span class="promo-sub">$9.99/mo</span>
+          <a href="#pricing" class="promo-cta">Get Started</a>
+        </div>
+      </div>
+    </section>
+    <!-- controls moved to header -->
+
+    <section id="status" class="status" role="status" aria-live="polite"></section>
+
+    <section id="discover" class="grid" aria-label="Discover movies"></section>
+    <section id="favorites" class="grid hidden" aria-label="Favorite movies"></section>
+
+    <template id="cardTemplate">
+      <article class="card" tabindex="0">
+        <div class="poster-wrap">
+          <img class="poster" alt="Movie poster" loading="lazy" />
+          <div class="badge">
+            <span class="rating">0.0</span>
+          </div>
+          <button class="fav-toggle" title="Add to favorites" aria-label="Toggle favorite">♡</button>
+        </div>
+        <div class="meta">
+          <h3 class="title"></h3>
+          <p class="sub meta-line">
+            <span class="year"></span>
+            <span class="dot">•</span>
+            <span class="genres"></span>
+          </p>
+          <p class="overview"></p>
+        </div>
+      </article>
+    </template>
+
+    <button id="loadMore" class="btn wide">Load More</button>
+
+    <section id="pricing" class="pricing container small" aria-label="Pricing">
+      <div class="price-card">
+        <h2 class="price-title">CineScope Plus</h2>
+        <p class="price-sub">Unlimited watchlist & daily picks</p>
+        <p class="price-value"><span class="num">$9.99</span><span class="per">/mo</span></p>
+        <ul class="price-features">
+          <li>Favorites sync on this device</li>
+          <li>Top charts & weekly trends</li>
+          <li>Early access features</li>
+        </ul>
+        <a href="#contact" class="btn">Start Now</a>
+      </div>
+    </section>
+
+    <section id="about" class="about container small" aria-label="About">
+      <h2>About</h2>
+      <p>CineScope is a demo app to explore movies, search by title, filter by genre and rating, sort results, and manage favorites locally in your browser.</p>
+
+      <style>
+        /* scoped styles for about form */
+        .about-form { margin-top: 10px; }
+        .about-form .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+        .about-form textarea.select { min-height: 110px; resize: vertical; }
+        .about-form label { color: var(--muted); font-size: 13px; }
+      </style>
+
+      <form id="aboutForm" class="about-form" novalidate>
+        <div class="field">
+          <label for="afullname">Full Name</label>
+          <input id="afullname" name="fullName" type="text" class="select" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label for="aemail">Email</label>
+          <input id="aemail" name="email" type="email" class="select" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="aorigin">How did you hear about us?</label>
+          <select id="aorigin" name="origin" class="select">
+            <option value="">Select one</option>
+            <option>Search engine</option>
+            <option>Friend/Colleague</option>
+            <option>Social media</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="afav">Favorite genre</label>
+          <select id="afav" name="favoriteGenre" class="select">
+            <option value="">Choose</option>
+            <option>Action</option>
+            <option>Adventure</option>
+            <option>Animation</option>
+            <option>Comedy</option>
+            <option>Crime</option>
+            <option>Drama</option>
+            <option>Fantasy</option>
+            <option>Music</option>
+            <option>Mystery</option>
+            <option>Romance</option>
+            <option>Sci-Fi</option>
+            <option>Thriller</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="amsg">Message</label>
+          <textarea id="amsg" name="message" class="select" placeholder="Tell us what you'd like to see..." required></textarea>
+        </div>
+        <div class="field">
+          <button type="submit" class="btn">Send</button>
+        </div>
+        <p id="aboutFormStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="contact" class="contact container small" aria-label="Contact">
+      <h2>Contact</h2>
+      <p>Questions or feedback? Email us at <a href="mailto:hello@cinescope.example">hello@cinescope.example</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container small">
+      <p>
+        Built for demo purposes. Data from a mock dataset and public images.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script>
+    (function(){
+      const form = document.getElementById('aboutForm');
+      if(form){
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          const status = document.getElementById('aboutFormStatus');
+          status.textContent = 'Thank you! Your message has been recorded.';
+          form.reset();
+        });
+      }
+
+      })();
+  </script>
+</body>
+</html>
